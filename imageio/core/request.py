@@ -18,7 +18,6 @@ from ..core import urlopen, get_remote_file
 
 from pathlib import Path
 from urllib.parse import urlparse
-from typing import Optional
 
 # URI types
 URI_BYTES = 1
@@ -435,7 +434,7 @@ class Request(object):
         return self._extension
 
     @property
-    def format_hint(self) -> Optional[str]:
+    def format_hint(self) -> str | None:
         return self._format_hint
 
     @format_hint.setter

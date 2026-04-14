@@ -177,7 +177,8 @@ examples to better understand how to use them.
 
 from fractions import Fraction
 from math import ceil
-from typing import Any, Dict, Generator, List, Optional, Tuple, Union
+from collections.abc import Generator
+from typing import Any
 
 import av
 import av.filter
@@ -207,7 +208,7 @@ def _format_to_dtype(format: av.VideoFormat) -> np.dtype:
     return np.dtype(endian + dtype + n_bytes)
 
 
-def _get_frame_shape(frame: av.VideoFrame) -> Tuple[int, ...]:
+def _get_frame_shape(frame: av.VideoFrame) -> tuple[int, ...]:
     """Compute the frame's array shape
 
     Parameters
@@ -217,7 +218,7 @@ def _get_frame_shape(frame: av.VideoFrame) -> Tuple[int, ...]:
 
     Returns
     -------
-    shape : Tuple[int, ...]
+    shape : tuple[int, ...]
         A tuple describing the shape of the image data in the frame.
 
     """
@@ -381,8 +382,8 @@ class PyAVPlugin(PluginV3):
         *,
         index: int = ...,
         format: str = "rgb24",
-        filter_sequence: List[Tuple[str, Union[str, dict]]] = None,
-        filter_graph: Tuple[dict, List] = None,
+        filter_sequence: list[tuple[str, str | dict]] = None,
+        filter_graph: tuple[dict, list] = None,
         constant_framerate: bool = None,
         thread_count: int = 0,
         thread_type: str = None,
@@ -405,11 +406,11 @@ class PyAVPlugin(PluginV3):
             the data into the given format before returning it. If ``None``
             return the data in the encoded format if it can be expressed as a
             strided array; otherwise raise an Exception.
-        filter_sequence : List[str, str, dict]
+        filter_sequence : list[str, str, dict]
             If not None, apply the given sequence of FFmpeg filters to each
             ndimage. Check the (module-level) plugin docs for details and
             examples.
-        filter_graph : (dict, List)
+        filter_graph : (dict, list)
             If not None, apply the given graph of FFmpeg filters to each
             ndimage. The graph is given as a tuple of two dicts. The first dict
             contains a (named) set of nodes, and the second dict contains a set
@@ -531,8 +532,8 @@ class PyAVPlugin(PluginV3):
         self,
         *,
         format: str = "rgb24",
-        filter_sequence: List[Tuple[str, Union[str, dict]]] = None,
-        filter_graph: Tuple[dict, List] = None,
+        filter_sequence: list[tuple[str, str | dict]] = None,
+        filter_graph: tuple[dict, list] = None,
         thread_count: int = 0,
         thread_type: str = None,
     ) -> np.ndarray:
@@ -546,12 +547,12 @@ class PyAVPlugin(PluginV3):
             Convert the data into the given format before returning it. If None,
             return the data in the encoded format if it can be expressed as a
             strided array; otherwise raise an Exception.
-        filter_sequence : List[str, str, dict]
+        filter_sequence : list[str, str, dict]
             Set the returned colorspace. If not None (default: rgb24), convert
             the data into the given format before returning it. If ``None``
             return the data in the encoded format if it can be expressed as a
             strided array; otherwise raise an Exception.
-        filter_graph : (dict, List)
+        filter_graph : (dict, list)
             If not None, apply the given graph of FFmpeg filters to each
             ndimage. The graph is given as a tuple of two dicts. The first dict
             contains a (named) set of nodes, and the second dict contains a set
@@ -602,16 +603,16 @@ class PyAVPlugin(PluginV3):
 
     def write(
         self,
-        ndimage: Union[np.ndarray, List[np.ndarray]],
+        ndimage: np.ndarray | list[np.ndarray],
         *,
         codec: str = None,
         is_batch: bool = True,
         fps: int = 24,
         in_pixel_format: str = "rgb24",
         out_pixel_format: str = None,
-        filter_sequence: List[Tuple[str, Union[str, dict]]] = None,
-        filter_graph: Tuple[dict, List] = None,
-    ) -> Optional[bytes]:
+        filter_sequence: list[tuple[str, str | dict]] = None,
+        filter_graph: tuple[dict, list] = None,
+    ) -> bytes | None:
         """Save a ndimage as a video.
 
         Given a batch of frames (stacked along the first axis) or a list of
@@ -619,7 +620,7 @@ class PyAVPlugin(PluginV3):
 
         Parameters
         ----------
-        ndimage : ArrayLike, List[ArrayLike]
+        ndimage : ArrayLike, list[ArrayLike]
             The ndimage to encode and write to the ImageResource.
         codec : str
             The codec to use when encoding frames. Only needed on first write
@@ -635,11 +636,11 @@ class PyAVPlugin(PluginV3):
         out_pixel_format : str
             The pixel format to use while encoding frames. If None (default)
             use the codec's default.
-        filter_sequence : List[str, str, dict]
+        filter_sequence : list[str, str, dict]
             If not None, apply the given sequence of FFmpeg filters to each
             ndimage. Check the (module-level) plugin docs for details and
             examples.
-        filter_graph : (dict, List)
+        filter_graph : (dict, list)
             If not None, apply the given graph of FFmpeg filters to each
             ndimage. The graph is given as a tuple of two dicts. The first dict
             contains a (named) set of nodes, and the second dict contains a set
@@ -737,7 +738,7 @@ class PyAVPlugin(PluginV3):
         index: int = ...,
         exclude_applied: bool = True,
         constant_framerate: bool = None,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Format-specific metadata.
 
         Returns a dictionary filled with metadata that is either stored in the
@@ -981,8 +982,8 @@ class PyAVPlugin(PluginV3):
 
     def set_video_filter(
         self,
-        filter_sequence: List[Tuple[str, Union[str, dict]]] = None,
-        filter_graph: Tuple[dict, List] = None,
+        filter_sequence: list[tuple[str, str | dict]] = None,
+        filter_graph: tuple[dict, list] = None,
     ) -> None:
         """Set the filter(s) to use.
 
@@ -993,11 +994,11 @@ class PyAVPlugin(PluginV3):
 
         Parameters
         ----------
-        filter_sequence : List[str, str, dict]
+        filter_sequence : list[str, str, dict]
             If not None, apply the given sequence of FFmpeg filters to each
             ndimage. Check the (module-level) plugin docs for details and
             examples.
-        filter_graph : (dict, List)
+        filter_graph : (dict, list)
             If not None, apply the given graph of FFmpeg filters to each
             ndimage. The graph is given as a tuple of two dicts. The first dict
             contains a (named) set of nodes, and the second dict contains a set
@@ -1018,8 +1019,8 @@ class PyAVPlugin(PluginV3):
         if filter_sequence is None:
             filter_sequence = list()
 
-        node_descriptors: Dict[str, Tuple[str, Union[str, Dict]]]
-        edges: List[Tuple[str, str, int, int]]
+        node_descriptors: dict[str, tuple[str, str | dict]]
+        edges: list[tuple[str, str, int, int]]
         if filter_graph is None:
             node_descriptors, edges = dict(), [("video_in", "video_out", 0, 0)]
         else:

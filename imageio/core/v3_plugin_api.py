@@ -1,7 +1,8 @@
 from . import Request
 from ..typing import ArrayLike
 import numpy as np
-from typing import Optional, Dict, Any, Tuple, Union, List, Iterator
+from collections.abc import Iterator
+from typing import Any
 from dataclasses import dataclass
 
 
@@ -16,7 +17,7 @@ class ImageProperties:
 
     Attributes
     ----------
-    shape : Tuple[int, ...]
+    shape : tuple[int, ...]
         The shape of the loaded ndimage.
     dtype : np.dtype
         The dtype of the loaded ndimage.
@@ -25,7 +26,7 @@ class ImageProperties:
     is_batch : bool
         If True, the first dimension of the ndimage represents a batch dimension
         along which several images are stacked.
-    spacing : Tuple
+    spacing : tuple
         A tuple describing the spacing between pixels along each axis of the
         ndimage. If the spacing is uniform along an axis the value corresponding
         to that axis is a single float. If the spacing is non-uniform, the value
@@ -35,11 +36,11 @@ class ImageProperties:
 
     """
 
-    shape: Tuple[int, ...]
+    shape: tuple[int, ...]
     dtype: np.dtype
-    n_images: Optional[int] = None
+    n_images: int | None = None
     is_batch: bool = False
-    spacing: Optional[tuple] = None
+    spacing: tuple | None = None
 
 
 class PluginV3:
@@ -174,7 +175,7 @@ class PluginV3:
         """
         raise NotImplementedError()
 
-    def write(self, ndimage: Union[ArrayLike, List[ArrayLike]]) -> Optional[bytes]:
+    def write(self, ndimage: ArrayLike | list[ArrayLike]) -> bytes | None:
         """Write a ndimage to a ImageResource.
 
         The ``write`` method encodes the given ndimage into the format handled
@@ -293,7 +294,7 @@ class PluginV3:
         """
         raise NotImplementedError()
 
-    def metadata(self, index: int = 0, exclude_applied: bool = True) -> Dict[str, Any]:
+    def metadata(self, index: int = 0, exclude_applied: bool = True) -> dict[str, Any]:
         """Format-Specific ndimage metadata.
 
         The method reads metadata stored in the ImageResource and returns it as

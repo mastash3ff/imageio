@@ -4,7 +4,9 @@ rawpy is an easy-to-use Python wrapper for the LibRaw library.
 It also contains some extra functionality for finding and repairing hot/dead pixels.
 """
 
-from typing import Any, Dict, Iterator, List, Optional, Tuple, Union
+from collections.abc import Iterator
+from typing import Any
+
 import rawpy
 import numpy as np
 
@@ -84,7 +86,7 @@ class RawPyPlugin(PluginV3):
 
         return nd_image
 
-    def write(self, ndimage: Union[ArrayLike, List[ArrayLike]]) -> Optional[bytes]:
+    def write(self, ndimage: ArrayLike | list[ArrayLike]) -> bytes | None:
         """RawPy does not support writing."""
         raise NotImplementedError()
 
@@ -104,7 +106,7 @@ class RawPyPlugin(PluginV3):
 
     def metadata(
         self, index: int = None, exclude_applied: bool = True
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Read ndimage metadata.
 
         Parameters
@@ -184,7 +186,7 @@ class RawPyPlugin(PluginV3):
 
         width: int = ImageSize.width
         height: int = ImageSize.height
-        shape: Tuple[int, ...] = (height, width)
+        shape: tuple[int, ...] = (height, width)
 
         dtype = self._image_file.raw_image.dtype
 

@@ -31,7 +31,8 @@ Methods
 import sys
 import warnings
 from io import BytesIO
-from typing import Any, Callable, Dict, Iterator, List, Optional, Tuple, Union, cast
+from collections.abc import Iterator
+from typing import Any, Callable, cast
 
 import numpy as np
 from PIL import ExifTags, GifImagePlugin, Image, ImageSequence, UnidentifiedImageError
@@ -42,7 +43,7 @@ from ..core.v3_plugin_api import ImageProperties, PluginV3
 from ..typing import ArrayLike
 
 
-def pillow_version() -> Tuple[int]:
+def pillow_version() -> tuple[int]:
     return tuple(int(x) for x in pil_version.split("."))
 
 
@@ -354,13 +355,13 @@ class PillowPlugin(PluginV3):
 
     def write(
         self,
-        ndimage: Union[ArrayLike, List[ArrayLike]],
+        ndimage: ArrayLike | list[ArrayLike],
         *,
         mode: str = None,
         format: str = None,
         is_batch: bool = None,
         **kwargs,
-    ) -> Optional[bytes]:
+    ) -> bytes | None:
         """
         Write an ndimage to the URI specified in path.
 
@@ -487,12 +488,12 @@ class PillowPlugin(PluginV3):
         self.images_to_write.clear()
         self.save_args.clear()
 
-    def get_meta(self, *, index=0) -> Dict[str, Any]:
+    def get_meta(self, *, index=0) -> dict[str, Any]:
         return self.metadata(index=index, exclude_applied=False)
 
     def metadata(
         self, index: int = None, exclude_applied: bool = True
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Read ndimage metadata.
 
         Parameters
@@ -594,15 +595,15 @@ class PillowPlugin(PluginV3):
 
         width: int = self._image.width
         height: int = self._image.height
-        shape: Tuple[int, ...] = (height, width)
+        shape: tuple[int, ...] = (height, width)
 
-        n_frames: Optional[int] = None
+        n_frames: int | None = None
         if index is ...:
             n_frames = getattr(self._image, "n_frames", 1)
             shape = (n_frames, *shape)
 
         dummy = np.asarray(Image.new(mode, (1, 1)))
-        pil_shape: Tuple[int, ...] = dummy.shape
+        pil_shape: tuple[int, ...] = dummy.shape
         if len(pil_shape) > 2:
             shape = (*shape, *pil_shape[2:])
 

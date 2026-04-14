@@ -44,7 +44,7 @@ context:
 """
 
 from io import BytesIO
-from typing import Any, Dict, Optional, cast
+from typing import Any, cast
 import warnings
 
 import numpy as np
@@ -55,7 +55,7 @@ from ..core.v3_plugin_api import ImageProperties, PluginV3
 from ..typing import ArrayLike
 
 
-def _get_resolution(page: tifffile.TiffPage) -> Dict[str, Any]:
+def _get_resolution(page: tifffile.TiffPage) -> dict[str, Any]:
     metadata = {}
 
     try:
@@ -190,7 +190,7 @@ class TifffilePlugin(PluginV3):
 
     def write(
         self, ndimage: ArrayLike, *, is_batch: bool = False, **kwargs
-    ) -> Optional[bytes]:
+    ) -> bytes | None:
         """Save a ndimage as TIFF.
 
         Parameters
@@ -230,7 +230,7 @@ class TifffilePlugin(PluginV3):
 
     def metadata(
         self, *, index: int = Ellipsis, page: int = None, exclude_applied: bool = True
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Format-Specific TIFF metadata.
 
         The metadata returned depends on the value of both ``index`` and

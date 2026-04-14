@@ -39,18 +39,8 @@ Methods
 from datetime import datetime
 import logging
 import os
-from typing import (
-    Any,
-    Callable,
-    Dict,
-    Iterator,
-    List,
-    Mapping,
-    Optional,
-    Sequence,
-    Tuple,
-    Union,
-)
+from collections.abc import Iterator, Mapping, Sequence
+from typing import Any, Callable
 import warnings
 
 import numpy as np
@@ -237,7 +227,7 @@ class SDTControlSpec:
         """Which characters from the `n`-th comment to use."""
         cvt: Callable[[str], Any]
         """How to convert characters to something useful."""
-        scale: Union[None, float]
+        scale: None | float
         """Optional scaling factor for numbers"""
 
         def __init__(
@@ -245,7 +235,7 @@ class SDTControlSpec:
             n: int,
             slice: slice,
             cvt: Callable[[str], Any] = str,
-            scale: Optional[float] = None,
+            scale: float | None = None,
         ):
             self.n = n
             self.slice = slice
@@ -287,7 +277,7 @@ class SDTControlSpec:
     }
 
     @staticmethod
-    def get_comment_version(comments: Sequence[str]) -> Tuple[int, int]:
+    def get_comment_version(comments: Sequence[str]) -> tuple[int, int]:
         """Get the version of SDT-control metadata encoded in the comments
 
         Parameters
@@ -308,8 +298,8 @@ class SDTControlSpec:
 
     @staticmethod
     def parse_comments(
-        comments: Sequence[str], version: Tuple[int, int]
-    ) -> Dict[str, Any]:
+        comments: Sequence[str], version: tuple[int, int]
+    ) -> dict[str, Any]:
         """Extract SDT-control metadata from comments
 
         Parameters
@@ -358,7 +348,7 @@ class SDTControlSpec:
         return sdt_md
 
     @staticmethod
-    def get_datetime(date: str, time: str) -> Union[datetime, None]:
+    def get_datetime(date: str, time: str) -> datetime | None:
         """Turn date and time saved by SDT-control into proper datetime object
 
         Parameters
@@ -436,8 +426,8 @@ class SpePlugin(PluginV3):
         self,
         request: Request,
         check_filesize: bool = True,
-        char_encoding: Optional[str] = None,
-        sdt_meta: Optional[bool] = None,
+        char_encoding: str | None = None,
+        sdt_meta: bool | None = None,
     ) -> None:
         """Instantiate a new SPE file plugin object
 
@@ -565,7 +555,7 @@ class SpePlugin(PluginV3):
         exclude_applied: bool = True,
         char_encoding: str = "latin1",
         sdt_control: bool = True,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """SPE specific metadata.
 
         Parameters
@@ -771,7 +761,7 @@ class SpePlugin(PluginV3):
             return self._metadata_pre_v3(char_encoding, sdt_control)
         return self._metadata_post_v3()
 
-    def _metadata_pre_v3(self, char_encoding: str, sdt_control: bool) -> Dict[str, Any]:
+    def _metadata_pre_v3(self, char_encoding: str, sdt_control: bool) -> dict[str, Any]:
         """Extract metadata from SPE v2 files
 
         Parameters
@@ -841,7 +831,7 @@ class SpePlugin(PluginV3):
 
         return m
 
-    def _metadata_post_v3(self) -> Dict[str, Any]:
+    def _metadata_post_v3(self) -> dict[str, Any]:
         """Extract XML metadata from SPE v3 files
 
         Returns
@@ -881,8 +871,8 @@ class SpePlugin(PluginV3):
         return ImageProperties(shape=self._shape, dtype=self._dtype, is_batch=False)
 
     def _parse_header(
-        self, spec: Mapping[str, Tuple], char_encoding: str
-    ) -> Dict[str, Any]:
+        self, spec: Mapping[str, tuple], char_encoding: str
+    ) -> dict[str, Any]:
         """Get information from SPE file header
 
         Parameters
@@ -927,7 +917,7 @@ class SpePlugin(PluginV3):
         return ret
 
 
-def roi_array_to_dict(a: np.ndarray) -> List[Dict[str, List[int]]]:
+def roi_array_to_dict(a: np.ndarray) -> list[dict[str, list[int]]]:
     """Convert the `ROIs` structured arrays to :py:class:`dict`
 
     Parameters

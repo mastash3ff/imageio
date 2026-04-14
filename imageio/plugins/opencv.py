@@ -32,7 +32,7 @@ images are converted to RGB, RGBA, or grayscale (where applicable) by default.
 
 import warnings
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
 
 import cv2
 import numpy as np
@@ -63,7 +63,7 @@ class OpenCVPlugin(PluginV3):
         self,
         *,
         index: int = None,
-        colorspace: Union[int, str] = None,
+        colorspace: int | str = None,
         flags: int = cv2.IMREAD_COLOR,
     ) -> np.ndarray:
         """Read an image from the ImageResource.
@@ -138,7 +138,7 @@ class OpenCVPlugin(PluginV3):
 
     def iter(
         self,
-        colorspace: Union[int, str] = None,
+        colorspace: int | str = None,
         flags: int = cv2.IMREAD_COLOR,
     ) -> np.ndarray:
         """Yield images from the ImageResource.
@@ -171,22 +171,22 @@ class OpenCVPlugin(PluginV3):
 
     def write(
         self,
-        ndimage: Union[ArrayLike, List[ArrayLike]],
+        ndimage: ArrayLike | list[ArrayLike],
         is_batch: bool = False,
-        params: List[int] = None,
-    ) -> Optional[bytes]:
+        params: list[int] = None,
+    ) -> bytes | None:
         """Save an ndimage in the ImageResource.
 
         Parameters
         ----------
-        ndimage : ArrayLike, List[ArrayLike]
+        ndimage : ArrayLike, list[ArrayLike]
             The image data that will be written to the file. It is either a
             single image, a batch of images, or a list of images.
         is_batch : bool
             If True, the provided ndimage is a batch of images. If False (default), the
             provided ndimage is a single image. If the provided ndimage is a list of images,
             this parameter has no effect.
-        params : List[int]
+        params : list[int]
             A list of parameters that will be passed to OpenCVs imwrite or
             imwritemulti functions. Possible values are documented in the
             `OpenCV documentation
@@ -230,7 +230,7 @@ class OpenCVPlugin(PluginV3):
     def properties(
         self,
         index: int = None,
-        colorspace: Union[int, str] = None,
+        colorspace: int | str = None,
         flags: int = cv2.IMREAD_COLOR,
     ) -> ImageProperties:
         """Standardized image metadata.
@@ -293,7 +293,7 @@ class OpenCVPlugin(PluginV3):
 
     def metadata(
         self, index: int = None, exclude_applied: bool = True
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Format-specific metadata.
 
         .. warning::

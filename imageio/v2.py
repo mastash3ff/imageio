@@ -5,7 +5,6 @@ import re
 import warnings
 from numbers import Number
 from pathlib import Path
-from typing import Dict
 
 import numpy as np
 
@@ -77,7 +76,7 @@ def help(name=None):
         print(formats[name])
 
 
-def decypher_format_arg(format_name: str) -> Dict[str, str]:
+def decypher_format_arg(format_name: str) -> dict[str, str]:
     """Split format into plugin and format
 
     The V2 API aliases plugins and supported formats. This function
